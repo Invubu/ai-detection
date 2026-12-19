@@ -630,12 +630,12 @@ body::after{content:none}
 #rain{opacity:.22}
 code,.pwout code,.coin code,.qrres code,#ver{font-family:var(--code)}
 
-/* ----- header: centred emblem, wide wordmark, tagline ----- */
-.top{padding:calc(34px + env(safe-area-inset-top)) 0 4px}
-.brand{position:relative;flex-direction:column;align-items:center;text-align:center;gap:12px}
+/* ----- header: emblem beside the wordmark, tagline under it ----- */
+.top{padding:calc(22px + env(safe-area-inset-top)) 0 0}
+.brand{position:relative;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;text-align:left;gap:6px 14px}
 .brand .t{flex:none}
-.logo{width:132px;height:132px;margin-bottom:-14px;filter:drop-shadow(0 10px 30px rgba(54,226,255,.4))}
-h1{font:800 clamp(30px,6.4vw,54px)/1.05 "Orbitron",var(--disp);letter-spacing:.1em;padding-left:0;text-transform:uppercase;isolation:isolate;
+.logo{width:76px;height:76px;margin:-6px -4px -6px 0;filter:drop-shadow(0 6px 18px rgba(54,226,255,.4))}
+h1{font:800 clamp(24px,5.6vw,38px)/1.05 "Orbitron",var(--disp);letter-spacing:.1em;padding-left:0;text-transform:uppercase;isolation:isolate;
   background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#f2f6ff;filter:none}
 /* 3D wordmark: gradient face, a stepped dark-blue extrusion behind it, a glossy highlight on top */
 h1 .wm{position:relative;display:inline-block;background:linear-gradient(90deg,#f2f6ff,#36e2ff 58%,#6f8dff);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -646,12 +646,13 @@ h1 .wm::after{content:attr(data-t);position:absolute;left:0;top:0;background:lin
 h1 .ai{display:inline-block;vertical-align:1.6em;margin-left:.5em;font:800 .27em/1 "Orbitron",var(--disp);letter-spacing:.14em;padding:.42em .55em .34em .68em;border-radius:.45em;
   background:linear-gradient(135deg,#ff4fd8,#b46bff);-webkit-background-clip:border-box;background-clip:border-box;color:#fff;-webkit-text-fill-color:#fff;
   box-shadow:0 .2em 0 #6a1d6e,0 0 1.1em rgba(255,79,216,.55);filter:none}
-.tag{margin-top:10px;font:600 12.5px var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.tag{margin-top:7px;font:600 11px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 .tag .cur{display:none}
 .hbtns{position:absolute;top:0;right:0}
 .chip{font:600 11.5px var(--body);letter-spacing:.1em;color:#bff3ff;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:7px 13px;border-radius:999px;backdrop-filter:var(--glass)}
 .chip i{background:#36e2ff;box-shadow:0 0 10px #36e2ff}
-@media (max-width:760px){.hbtns{position:static;justify-content:center}}
+@media (max-width:760px){.hbtns{position:static;justify-content:center;flex-basis:100%}}
+@media (max-width:420px){.logo{width:60px;height:60px}.brand{gap:6px 10px}.tag{letter-spacing:.2em;font-size:10px}}
 
 /* inside a tool: compact row header */
 body.in-tool .top{padding-top:calc(18px + env(safe-area-inset-top))}
@@ -5039,7 +5040,7 @@ go(location.hash.slice(1) || "home", "replace");
     await ready;
     E = window.CleanCopyEngine;
     $("#pick").disabled = false; $("#pick").textContent = "CHOOSE FILES";
-    $("#ver").textContent = "NULLPRINT AI · v0.0.1 · OFFLINE";
+    $("#ver").textContent = "NULLPRINT AI · v0.0.2 · OFFLINE";
     await takeShared();
     while (launched.length) addFile(launched.shift());
   } catch (e) {
